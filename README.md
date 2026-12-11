@@ -1,6 +1,7 @@
 # lean-cert-kit
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=github-actions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/TongLiu678/lean-cert-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/TongLiu678/lean-cert-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/TongLiu678/lean-cert-kit)](https://github.com/TongLiu678/lean-cert-kit/releases)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.31.0-blue)](lean/lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/Python_Deps-Zero_(stdlib_only)-brightgreen)](pyproject.toml)
@@ -26,6 +27,32 @@ When Lean 4 certifies runtime witnesses emitted by Python, C, or LLM agents (e.g
 | Automated `#print axioms` verification in CI | No | No | **Yes (`--axioms Mod:Decl`)** |
 | Emits SHA-256 JSON receipt for downstream gates | No | No | **Yes (`audit --json-out`)** |
 | Zero Python & Mathlib runtime dependencies | Yes | Yes | **Yes** |
+
+---
+
+## Pipeline & Architecture
+
+```text
+Python / C / Agent Witness
+         │
+         ▼
+   Lean 4 Certificate
+         │
+         ▼
+lean-cert-kit audit (state-machine lexer + lake build + #print axioms)
+         │
+         ▼
+SHA-256 Receipt / GitHub Actions CI Gate
+```
+
+---
+
+## Install in Your Repo
+
+```bash
+pip install git+https://github.com/TongLiu678/lean-cert-kit.git
+lean-cert-kit init-ci .
+```
 
 ---
 
