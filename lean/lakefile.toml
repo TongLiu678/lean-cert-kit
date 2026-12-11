@@ -1,0 +1,13 @@
+name = "lean_cert_kit"
+version = "0.1.0"
+defaultTargets = ["LeanCertKit", "lean_cert_kit_tests"]
+
+[[lean_lib]]
+name = "LeanCertKit"
+
+[[lean_exe]]
+name = "lean_cert_kit_tests"
+root = "Tests"
+
+[leanOptions]
+warningAsError = true
